@@ -1,14 +1,33 @@
-import { Github } from 'lucide-react';
+import { Github, Globe } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
  
 export function Projects() {
   const projects = [
+    {
+      title: 'Aire y Urgencias — MP2.5 y Salud Respiratoria',
+      description: 'Estudio ecológico sobre 70 millones de registros públicos: asociación entre MP2.5 y consultas de urgencia respiratorias en Gran Santiago, Talcahuano y Coyhaique (2018–2026).',
+      image: 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?q=80&w=1170&auto=format&fit=crop',
+      tags: ['Python', 'AWS Athena', 'PySpark', 'Parquet'],
+      github: 'https://github.com/hungerforcoffe/aire-urgencias',
+      site: 'https://hungerforcoffe.github.io/aire-urgencias/',
+      closedSource: false,
+    },
+    {
+      title: 'BenciMap — Precios de Combustibles en Chile',
+      description: 'Dashboard interactivo con los precios de ~2.000 estaciones de servicio del país (API CNE), mapa de precios y asistente con IA para encontrar el combustible más barato.',
+      image: 'https://images.unsplash.com/photo-1527018601619-a508a2be00cd?q=80&w=1170&auto=format&fit=crop',
+      tags: ['Python', 'Streamlit', 'Plotly', 'Gemini API'],
+      github: 'https://github.com/hungerforcoffe/sic_2026_c-p_cohort_1/tree/main/proyectos/los-6-octanos',
+      site: 'https://bencimap.streamlit.app/',
+      closedSource: false,
+    },
     {
       title: 'NaviCast-CL — Pipeline Geoespacial AIS',
       description: 'Pipeline end-to-end de datos AIS de embarcaciones: predicción de ETA con LSTM y detección de "dark ships" mediante anomalías en el transpondedor.',
       image: 'https://images.unsplash.com/photo-1617952739858-28043cecdae3?q=80&w=1170&auto=format&fit=crop',
       tags: ['Python', 'DuckDB', 'PyTorch', 'AWS'],
       github: 'https://github.com/hungerforcoffe/navicast-cl',
+      site: null,
       closedSource: false,
     },
     {
@@ -17,6 +36,7 @@ export function Projects() {
       image: 'https://images.unsplash.com/photo-1695335821100-26b558645945?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       tags: ['Python', 'Matplotlib', 'Pandas'],
       github: 'https://github.com/hungerforcoffe/Stellar-spectral-scans-with-the-ALMA-Compact-Array',
+      site: null,
       closedSource: false,
     },
     {
@@ -25,6 +45,7 @@ export function Projects() {
       image: 'https://images.unsplash.com/photo-1615317779547-2078d82c549a?q=80&w=686&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       tags: ['Python', 'HTML', 'SQLite'],
       github: null,
+      site: null,
       closedSource: true,
     },
     {
@@ -33,6 +54,7 @@ export function Projects() {
       image: 'https://images.unsplash.com/photo-1579899967070-4ec07e4ff5c5?q=80&w=1614&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       tags: ['Python', 'Bash', 'Matplotlib'],
       github: null,
+      site: null,
       closedSource: true,
     },
   ];
@@ -97,15 +119,28 @@ export function Projects() {
                       </p>
                     </div>
                   ) : (
-                    <a
-                      href={project.github ?? '#'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <Github size={16} />
-                      Ver en GitHub
-                    </a>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <a
+                        href={project.github ?? '#'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <Github size={16} />
+                        GitHub
+                      </a>
+                      {project.site && (
+                        <a
+                          href={project.site}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                          <Globe size={16} />
+                          Ver sitio
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
