@@ -7,7 +7,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <p className="text-muted-foreground">
-              © {new Date().getFullYear()} Mi Portafolio. Todos los derechos reservados.
+              © {new Date().getFullYear()} Pablo Rojas Silva. Todos los derechos reservados.
             </p>
           </div>
           
